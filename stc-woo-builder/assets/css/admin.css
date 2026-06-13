@@ -1,0 +1,45 @@
+/**
+ * Ganexa WooCommerce Builder — admin styles.
+ */
+
+.stcwb-wrap .stcwb-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+.stcwb-badge--new       { background: #dbeafe; color: #1d4ed8; }
+.stcwb-badge--read      { background: #e2e8f0; color: #475569; }
+.stcwb-badge--contacted { background: #fef3c7; color: #b45309; }
+.stcwb-badge--closed    { background: #dcfce7; color: #15803d; }
+
+.stcwb-widget-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 18px;
+	margin-top: 20px;
+}
+.stcwb-widget-card {
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	padding: 20px;
+	box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.stcwb-widget-card h3 { margin: 10px 0 6px; font-size: 15px; }
+.stcwb-widget-card p { margin: 0; color: #64748b; font-size: 13px; line-height: 1.5; }
+.stcwb-widget-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px; height: 44px;
+	border-radius: 10px;
+	background: #eff6ff;
+	color: #2563eb;
+	font-size: 22px;
+}
+
+.stcwb-detail .form-table th { width: 180px; }
+.stcwb-status-form { display: flex; gap: 8px; align-items: center; }

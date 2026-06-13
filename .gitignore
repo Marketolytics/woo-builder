@@ -1,0 +1,12 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Build artifacts
+*.zip
+
+# Dependencies (if ever added)
+node_modules/
+vendor/
