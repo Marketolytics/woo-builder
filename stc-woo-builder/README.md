@@ -1,4 +1,4 @@
-# Ganexa WooCommerce Builder
+# Ganexa Woo Builder
 
 A complete WooCommerce visual builder for Elementor. Design product grids, carousels, categories, AJAX search & filtering, quick view, and a powerful product enquiry system — all from the Elementor editor, with no template editing required.
 
@@ -36,7 +36,7 @@ Elementor Pro is supported but **not** required. The plugin does **not** depend 
 
 1. Unzip `stc-woo-builder.zip`.
 2. Upload the `stc-woo-builder` folder to `wp-content/plugins/`.
-3. Activate **Ganexa WooCommerce Builder** from the **Plugins** screen.
+3. Activate **Ganexa Woo Builder** from the **Plugins** screen.
 
 On activation the plugin creates the `wp_stc_enquiries` database table and seeds default settings.
 
@@ -44,7 +44,7 @@ On activation the plugin creates the `wp_stc_enquiries` database table and seeds
 
 ## Getting started
 
-1. Go to **STC Woo Builder → Settings** to configure the enquiry email, popup text, theme colors and (optionally) SMTP.
+1. Go to **Ganexa Woo Builder → Settings** to configure the enquiry email, popup text, theme colors and (optionally) SMTP.
 2. Edit any page with **Elementor**.
 3. In the widget panel, open the **Ganexa Woo Builder** category and drag in any widget.
 
@@ -68,7 +68,7 @@ On activation the plugin creates the `wp_stc_enquiries` database table and seeds
 
 * Clicking **Enquire Now** opens a popup capturing **Name** (required) and **Mobile Number** (required), plus optional email and message. Hidden fields carry the **product ID, name, SKU and URL**.
 * Submissions are stored in `wp_stc_enquiries` and emailed to the admin (subject: `New Product Enquiry - {Product Name}`).
-* Manage everything under **STC Woo Builder → Product Enquiries**: search, filter by status, view detail, update status, delete, bulk delete and **export to CSV**.
+* Manage everything under **Ganexa Woo Builder → Product Enquiries**: search, filter by status, view detail, update status, delete, bulk delete and **export to CSV**.
 * SMTP delivery is supported via the **Settings → SMTP** section.
 
 ---

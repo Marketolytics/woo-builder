@@ -24,7 +24,7 @@ $widgets = array(
 $elementor_active = did_action( 'elementor/loaded' ) || class_exists( '\Elementor\Plugin' );
 ?>
 <div class="wrap stcwb-wrap">
-	<h1><?php esc_html_e( 'STC Woo Builder — Widgets', 'stc-woo-builder' ); ?></h1>
+	<h1><?php esc_html_e( 'Ganexa Woo Builder — Widgets', 'stc-woo-builder' ); ?></h1>
 
 	<?php if ( ! $elementor_active ) : ?>
 		<div class="notice notice-warning"><p><?php esc_html_e( 'Elementor is not active. Activate Elementor to use these widgets.', 'stc-woo-builder' ); ?></p></div>

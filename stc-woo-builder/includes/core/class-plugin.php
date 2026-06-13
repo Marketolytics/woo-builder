@@ -88,7 +88,7 @@ final class Plugin {
 		if ( version_compare( PHP_VERSION, STCWB_MIN_PHP, '<' ) ) {
 			$errors[] = sprintf(
 				/* translators: 1: required PHP version, 2: current PHP version. */
-				__( 'Ganexa WooCommerce Builder requires PHP %1$s or higher. You are running %2$s.', 'stc-woo-builder' ),
+				__( 'Ganexa Woo Builder requires PHP %1$s or higher. You are running %2$s.', 'stc-woo-builder' ),
 				STCWB_MIN_PHP,
 				PHP_VERSION
 			);
@@ -97,23 +97,23 @@ final class Plugin {
 		if ( version_compare( get_bloginfo( 'version' ), STCWB_MIN_WP, '<' ) ) {
 			$errors[] = sprintf(
 				/* translators: %s: required WordPress version. */
-				__( 'Ganexa WooCommerce Builder requires WordPress %s or higher.', 'stc-woo-builder' ),
+				__( 'Ganexa Woo Builder requires WordPress %s or higher.', 'stc-woo-builder' ),
 				STCWB_MIN_WP
 			);
 		}
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
-			$errors[] = __( 'Ganexa WooCommerce Builder requires WooCommerce to be installed and active.', 'stc-woo-builder' );
+			$errors[] = __( 'Ganexa Woo Builder requires WooCommerce to be installed and active.', 'stc-woo-builder' );
 		} elseif ( defined( 'WC_VERSION' ) && version_compare( WC_VERSION, STCWB_MIN_WC, '<' ) ) {
 			$errors[] = sprintf(
 				/* translators: %s: required WooCommerce version. */
-				__( 'Ganexa WooCommerce Builder requires WooCommerce %s or higher.', 'stc-woo-builder' ),
+				__( 'Ganexa Woo Builder requires WooCommerce %s or higher.', 'stc-woo-builder' ),
 				STCWB_MIN_WC
 			);
 		}
 
 		if ( ! did_action( 'elementor/loaded' ) && ! class_exists( '\Elementor\Plugin' ) ) {
-			$errors[] = __( 'Ganexa WooCommerce Builder requires Elementor to be installed and active.', 'stc-woo-builder' );
+			$errors[] = __( 'Ganexa Woo Builder requires Elementor to be installed and active.', 'stc-woo-builder' );
 		}
 
 		if ( ! empty( $errors ) ) {
@@ -123,7 +123,7 @@ final class Plugin {
 					foreach ( $errors as $error ) {
 						printf(
 							'<div class="notice notice-error"><p><strong>%s:</strong> %s</p></div>',
-							esc_html__( 'Ganexa WooCommerce Builder', 'stc-woo-builder' ),
+							esc_html__( 'Ganexa Woo Builder', 'stc-woo-builder' ),
 							esc_html( $error )
 						);
 					}

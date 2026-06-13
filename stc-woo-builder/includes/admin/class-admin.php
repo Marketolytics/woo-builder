@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Registers the "STC Woo Builder" menu and handles admin-side actions.
+ * Registers the "Ganexa Woo Builder" menu and handles admin-side actions.
  */
 class Admin {
 
@@ -57,8 +57,8 @@ class Admin {
 		$cap = $this->cap();
 
 		add_menu_page(
-			__( 'STC Woo Builder', 'stc-woo-builder' ),
-			__( 'STC Woo Builder', 'stc-woo-builder' ),
+			__( 'Ganexa Woo Builder', 'stc-woo-builder' ),
+			__( 'Ganexa Woo Builder', 'stc-woo-builder' ),
 			$cap,
 			'stcwb-enquiries',
 			array( $this, 'render_enquiries_page' ),
@@ -233,13 +233,15 @@ class Admin {
 
 		$text_keys = array(
 			'popup_title', 'button_text', 'submit_text',
+			'name_label', 'mobile_label', 'email_label', 'message_label',
 			'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_from_name',
 		);
 		foreach ( $text_keys as $key ) {
 			$clean[ $key ] = isset( $input[ $key ] ) ? sanitize_text_field( (string) $input[ $key ] ) : '';
 		}
 
-		$clean['success_message'] = isset( $input['success_message'] ) ? sanitize_textarea_field( (string) $input['success_message'] ) : '';
+		$clean['success_message']   = isset( $input['success_message'] ) ? sanitize_textarea_field( (string) $input['success_message'] ) : '';
+		$clean['form_consent_text'] = isset( $input['form_consent_text'] ) ? sanitize_textarea_field( (string) $input['form_consent_text'] ) : '';
 
 		$email_keys = array( 'enquiry_email', 'smtp_from_email' );
 		foreach ( $email_keys as $key ) {
@@ -251,7 +253,11 @@ class Admin {
 			$clean[ $key ] = isset( $input[ $key ] ) ? sanitize_hex_color( (string) $input[ $key ] ) : '';
 		}
 
-		$switch_keys = array( 'smtp_enabled', 'replace_add_to_cart', 'enable_recaptcha' );
+		$switch_keys = array(
+			'smtp_enabled', 'replace_add_to_cart', 'enable_recaptcha',
+			'form_show_product', 'form_show_email', 'form_require_email',
+			'form_show_message', 'form_require_message', 'form_show_consent',
+		);
 		foreach ( $switch_keys as $key ) {
 			$clean[ $key ] = ( isset( $input[ $key ] ) && 'yes' === $input[ $key ] ) ? 'yes' : 'no';
 		}
