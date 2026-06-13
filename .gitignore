@@ -6,6 +6,8 @@ Thumbs.db
 
 # Build artifacts
 *.zip
+# ...except the ready-to-install plugin package we publish for download
+!dist/stc-woo-builder.zip
 
 # Dependencies (if ever added)
 node_modules/

@@ -3,7 +3,7 @@
  * Plugin Name:       Ganexa Woo Builder
  * Plugin URI:        https://ganexa.example.com/stc-woo-builder
  * Description:       A complete WooCommerce visual builder for Elementor. Design product grids, carousels, categories, search, filters, quick views and a powerful enquiry system — no template editing required.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Ganexa
  * Author URI:        https://ganexa.example.com
  * Text Domain:       stc-woo-builder
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* -------------------------------------------------------------------------
  * Plugin constants.
  * ---------------------------------------------------------------------- */
-define( 'STCWB_VERSION', '1.0.0' );
+define( 'STCWB_VERSION', '1.1.0' );
 define( 'STCWB_PLUGIN_FILE', __FILE__ );
 define( 'STCWB_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'STCWB_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
