@@ -129,5 +129,11 @@ stc-woo-builder/
 
 ## Changelog
 
+### 1.1.0
+* Renamed plugin to **Ganexa Woo Builder**.
+* Fixed the enquiry popup close button overlapping the title.
+* Added **Settings → Enquiry Form Fields**: custom labels, show/require Email & Message, GDPR consent checkbox, and a product-summary toggle.
+* Security hardening: per-IP rate limiting, bot timing check, and stricter server-side validation.
+
 ### 1.0.0
 * Initial release.
