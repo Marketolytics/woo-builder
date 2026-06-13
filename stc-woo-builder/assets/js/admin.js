@@ -1,5 +1,5 @@
 /**
- * Ganexa WooCommerce Builder — admin scripts.
+ * Ganexa Woo Builder — admin scripts.
  */
 ( function ( $ ) {
 	'use strict';

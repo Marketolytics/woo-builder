@@ -27,7 +27,7 @@ $val = static function ( string $key, string $fallback = '' ) use ( $s ): string
 };
 ?>
 <div class="wrap stcwb-wrap">
-	<h1><?php esc_html_e( 'STC Woo Builder — Settings', 'stc-woo-builder' ); ?></h1>
+	<h1><?php esc_html_e( 'Ganexa Woo Builder — Settings', 'stc-woo-builder' ); ?></h1>
 
 	<form method="post" action="options.php">
 		<?php settings_fields( 'stcwb_settings_group' ); ?>
@@ -61,6 +61,72 @@ $val = static function ( string $key, string $fallback = '' ) use ( $s ): string
 						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[replace_add_to_cart]" value="yes" <?php checked( $val( 'replace_add_to_cart', 'no' ), 'yes' ); ?> />
 						<?php esc_html_e( 'Replace the WooCommerce Add To Cart button with “Enquire Now” site-wide.', 'stc-woo-builder' ); ?>
 					</label>
+				</td>
+			</tr>
+		</table>
+
+		<h2 class="title"><?php esc_html_e( 'Enquiry Form Fields', 'stc-woo-builder' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Choose which fields appear on the enquiry popup and which are required. Product details (ID, name, SKU, URL) are always captured automatically and never shown as editable inputs.', 'stc-woo-builder' ); ?></p>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><label for="name_label"><?php esc_html_e( 'Name Field Label', 'stc-woo-builder' ); ?></label></th>
+				<td><input name="<?php echo esc_attr( Settings::OPTION ); ?>[name_label]" id="name_label" type="text" class="regular-text" value="<?php echo esc_attr( $val( 'name_label', __( 'Name', 'stc-woo-builder' ) ) ); ?>" />
+					<p class="description"><?php esc_html_e( 'Always shown and required.', 'stc-woo-builder' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="mobile_label"><?php esc_html_e( 'Mobile Field Label', 'stc-woo-builder' ); ?></label></th>
+				<td><input name="<?php echo esc_attr( Settings::OPTION ); ?>[mobile_label]" id="mobile_label" type="text" class="regular-text" value="<?php echo esc_attr( $val( 'mobile_label', __( 'Mobile Number', 'stc-woo-builder' ) ) ); ?>" />
+					<p class="description"><?php esc_html_e( 'Always shown and required.', 'stc-woo-builder' ); ?></p></td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Product Summary', 'stc-woo-builder' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_show_product]" value="yes" <?php checked( $val( 'form_show_product', 'yes' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Show the product name & SKU summary at the top of the popup.', 'stc-woo-builder' ); ?>
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Email Field', 'stc-woo-builder' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_show_email]" value="yes" <?php checked( $val( 'form_show_email', 'yes' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Show Email field', 'stc-woo-builder' ); ?>
+					</label>
+					&nbsp;&nbsp;
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_require_email]" value="yes" <?php checked( $val( 'form_require_email', 'no' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Required', 'stc-woo-builder' ); ?>
+					</label>
+					&nbsp;&nbsp;
+					<input name="<?php echo esc_attr( Settings::OPTION ); ?>[email_label]" type="text" class="regular-text" value="<?php echo esc_attr( $val( 'email_label', __( 'Email', 'stc-woo-builder' ) ) ); ?>" placeholder="<?php esc_attr_e( 'Label', 'stc-woo-builder' ); ?>" />
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Message Field', 'stc-woo-builder' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_show_message]" value="yes" <?php checked( $val( 'form_show_message', 'yes' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Show Message field', 'stc-woo-builder' ); ?>
+					</label>
+					&nbsp;&nbsp;
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_require_message]" value="yes" <?php checked( $val( 'form_require_message', 'no' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Required', 'stc-woo-builder' ); ?>
+					</label>
+					&nbsp;&nbsp;
+					<input name="<?php echo esc_attr( Settings::OPTION ); ?>[message_label]" type="text" class="regular-text" value="<?php echo esc_attr( $val( 'message_label', __( 'Message', 'stc-woo-builder' ) ) ); ?>" placeholder="<?php esc_attr_e( 'Label', 'stc-woo-builder' ); ?>" />
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Consent Checkbox', 'stc-woo-builder' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="<?php echo esc_attr( Settings::OPTION ); ?>[form_show_consent]" value="yes" <?php checked( $val( 'form_show_consent', 'no' ), 'yes' ); ?> />
+						<?php esc_html_e( 'Show a required consent / privacy checkbox (recommended for GDPR).', 'stc-woo-builder' ); ?>
+					</label>
+					<textarea name="<?php echo esc_attr( Settings::OPTION ); ?>[form_consent_text]" class="large-text" rows="2" style="margin-top:8px;"><?php echo esc_textarea( $val( 'form_consent_text', __( 'I agree to be contacted regarding this enquiry.', 'stc-woo-builder' ) ) ); ?></textarea>
 				</td>
 			</tr>
 		</table>

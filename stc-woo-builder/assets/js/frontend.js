@@ -1,5 +1,5 @@
 /**
- * Ganexa WooCommerce Builder — frontend behaviour.
+ * Ganexa Woo Builder — frontend behaviour.
  *
  * Handles: enquiry popup + submit, quick view, live search, AJAX filter,
  * load more / infinite scroll, and Swiper carousel init.
@@ -73,7 +73,13 @@
 			var valid = true;
 			$form.find( '[required]' ).each( function () {
 				var $field = $( this ).closest( '.stcwb-field' );
-				if ( ! this.value.trim() ) {
+				var ok;
+				if ( this.type === 'checkbox' || this.type === 'radio' ) {
+					ok = this.checked;
+				} else {
+					ok = !! this.value.trim();
+				}
+				if ( ! ok ) {
 					$field.addClass( 'stcwb-field--error' );
 					valid = false;
 				} else {

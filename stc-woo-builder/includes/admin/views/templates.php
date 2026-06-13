@@ -18,7 +18,7 @@ $library_url = admin_url( 'edit.php?post_type=elementor_library' );
 $elementor   = did_action( 'elementor/loaded' ) || class_exists( '\Elementor\Plugin' );
 ?>
 <div class="wrap stcwb-wrap">
-	<h1><?php esc_html_e( 'STC Woo Builder — Templates', 'stc-woo-builder' ); ?></h1>
+	<h1><?php esc_html_e( 'Ganexa Woo Builder — Templates', 'stc-woo-builder' ); ?></h1>
 
 	<p class="description">
 		<?php esc_html_e( 'Build reusable Product Card, Category and Popup templates with Elementor, then drop them anywhere on your site.', 'stc-woo-builder' ); ?>

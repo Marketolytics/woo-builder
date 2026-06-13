@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ganexa WooCommerce Builder 1.0.0\n"
+"Project-Id-Version: Ganexa Woo Builder 1.0.0\n"
 "Report-Msgid-Bugs-To: https://ganexa.example.com/support\n"
 "Last-Translator: Ganexa <support@ganexa.example.com>\n"
 "Language-Team: Ganexa <support@ganexa.example.com>\n"
@@ -15,7 +15,7 @@ msgstr ""
 "X-Generator: WP-CLI / manual\n"
 
 #. Plugin Name of the plugin
-msgid "Ganexa WooCommerce Builder"
+msgid "Ganexa Woo Builder"
 msgstr ""
 
 #: includes/widgets/class-product-grid.php
@@ -63,7 +63,7 @@ msgid "New Product Enquiry - %s"
 msgstr ""
 
 #: includes/admin/class-admin.php
-msgid "STC Woo Builder"
+msgid "Ganexa Woo Builder"
 msgstr ""
 
 #: includes/admin/class-admin.php

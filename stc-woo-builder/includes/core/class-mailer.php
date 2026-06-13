@@ -113,7 +113,7 @@ class Mailer {
 				<?php endforeach; ?>
 			</table>
 			<div style="padding:16px 24px;background:#f8fafc;color:#94a3b8;font-size:12px;">
-				<?php echo esc_html( get_bloginfo( 'name' ) ); ?> &mdash; <?php esc_html_e( 'Ganexa WooCommerce Builder', 'stc-woo-builder' ); ?>
+				<?php echo esc_html( get_bloginfo( 'name' ) ); ?> &mdash; <?php esc_html_e( 'Ganexa Woo Builder', 'stc-woo-builder' ); ?>
 			</div>
 		</div>
 		<?php

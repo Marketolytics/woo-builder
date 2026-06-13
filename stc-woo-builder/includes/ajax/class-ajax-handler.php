@@ -72,8 +72,21 @@ class Ajax_Handler {
 	public function submit_enquiry(): void {
 		$this->verify();
 
-		// Simple honeypot: if the hidden field is filled, treat as spam.
+		$ip = Helpers::get_client_ip();
+
+		// Rate limiting: cap submissions per IP to curb spam / abuse.
+		if ( $this->is_rate_limited( $ip ) ) {
+			wp_send_json_error( array( 'message' => __( 'Too many enquiries from your network. Please try again later.', 'stc-woo-builder' ) ), 429 );
+		}
+
+		// Honeypot: if the hidden field is filled, treat as spam (silent success).
 		if ( ! empty( $_POST['stcwb_hp'] ) ) {
+			wp_send_json_success( array( 'message' => (string) Settings::get( 'success_message', __( 'Thank you!', 'stc-woo-builder' ) ) ) );
+		}
+
+		// Timing check: forms submitted in under 2 seconds are almost certainly bots.
+		$ts = isset( $_POST['stcwb_ts'] ) ? absint( wp_unslash( $_POST['stcwb_ts'] ) ) : 0;
+		if ( $ts > 0 && ( time() - $ts ) < 2 ) {
 			wp_send_json_success( array( 'message' => (string) Settings::get( 'success_message', __( 'Thank you!', 'stc-woo-builder' ) ) ) );
 		}
 
@@ -82,8 +95,16 @@ class Ajax_Handler {
 		$mobile        = isset( $_POST['mobile'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['mobile'] ) ) : '';
 		$email         = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( (string) $_POST['email'] ) ) : '';
 		$message       = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['message'] ) ) : '';
+		$consent       = ! empty( $_POST['consent'] );
 
-		// Validation.
+		// Field configuration (mirrors the admin Settings → Enquiry Form Fields).
+		$show_email   = 'yes' === Settings::get( 'form_show_email', 'yes' );
+		$req_email    = 'yes' === Settings::get( 'form_require_email', 'no' );
+		$show_message = 'yes' === Settings::get( 'form_show_message', 'yes' );
+		$req_message  = 'yes' === Settings::get( 'form_require_message', 'no' );
+		$show_consent = 'yes' === Settings::get( 'form_show_consent', 'no' );
+
+		// Validation (always: name + mobile; conditionally: email/message/consent).
 		$errors = array();
 		if ( '' === $customer_name ) {
 			$errors[] = __( 'Please enter your name.', 'stc-woo-builder' );
@@ -91,9 +112,29 @@ class Ajax_Handler {
 		if ( ! Helpers::is_valid_mobile( $mobile ) ) {
 			$errors[] = __( 'Please enter a valid mobile number.', 'stc-woo-builder' );
 		}
+		if ( $show_email && '' !== $email && ! is_email( $email ) ) {
+			$errors[] = __( 'Please enter a valid email address.', 'stc-woo-builder' );
+		}
+		if ( $show_email && $req_email && '' === $email ) {
+			$errors[] = __( 'Please enter your email address.', 'stc-woo-builder' );
+		}
+		if ( $show_message && $req_message && '' === $message ) {
+			$errors[] = __( 'Please enter a message.', 'stc-woo-builder' );
+		}
+		if ( $show_consent && ! $consent ) {
+			$errors[] = __( 'Please accept the consent checkbox to continue.', 'stc-woo-builder' );
+		}
 
 		if ( $errors ) {
 			wp_send_json_error( array( 'message' => implode( ' ', $errors ) ), 422 );
+		}
+
+		// Discard values for hidden fields so disabled fields can't be injected.
+		if ( ! $show_email ) {
+			$email = '';
+		}
+		if ( ! $show_message ) {
+			$message = '';
 		}
 
 		// Resolve product details server-side (don't trust posted name/sku).
@@ -119,7 +160,7 @@ class Ajax_Handler {
 			'mobile'        => $mobile,
 			'email'         => $email,
 			'message'       => $message,
-			'ip_address'    => Helpers::get_client_ip(),
+			'ip_address'    => $ip,
 		);
 
 		$repo        = new Enquiry_Repository();
@@ -128,6 +169,9 @@ class Ajax_Handler {
 		if ( ! $enquiry_id ) {
 			wp_send_json_error( array( 'message' => __( 'Could not save your enquiry. Please try again.', 'stc-woo-builder' ) ), 500 );
 		}
+
+		// Record this submission against the IP for rate limiting.
+		$this->record_submission( $ip );
 
 		// Notify admin (failure to email should not block the success response).
 		( new Mailer() )->send_admin_notification( $enquiry );
@@ -146,6 +190,59 @@ class Ajax_Handler {
 				'id'      => $enquiry_id,
 			)
 		);
+	}
+
+	/**
+	 * Whether the given IP has exceeded the allowed enquiry rate.
+	 *
+	 * Defaults to 5 submissions per 10 minutes; both values are filterable.
+	 *
+	 * @param string $ip Client IP.
+	 * @return bool
+	 */
+	private function is_rate_limited( string $ip ): bool {
+		if ( '' === $ip ) {
+			return false;
+		}
+
+		/** Maximum submissions allowed within the window. */
+		$max = (int) apply_filters( 'stcwb_enquiry_rate_limit_max', 5 );
+		if ( $max <= 0 ) {
+			return false;
+		}
+
+		$count = (int) get_transient( $this->rate_key( $ip ) );
+
+		return $count >= $max;
+	}
+
+	/**
+	 * Increment the submission counter for an IP within the rate window.
+	 *
+	 * @param string $ip Client IP.
+	 * @return void
+	 */
+	private function record_submission( string $ip ): void {
+		if ( '' === $ip ) {
+			return;
+		}
+
+		/** Rate window in seconds. */
+		$window = (int) apply_filters( 'stcwb_enquiry_rate_limit_window', 10 * MINUTE_IN_SECONDS );
+		$key    = $this->rate_key( $ip );
+		$count  = (int) get_transient( $key );
+
+		set_transient( $key, $count + 1, $window );
+	}
+
+	/**
+	 * Build the transient key for an IP's rate counter.
+	 *
+	 * @param string $ip Client IP.
+	 * @return string
+	 */
+	private function rate_key( string $ip ): string {
+		return 'stcwb_rl_' . md5( $ip );
 	}
 
 	/* ---------------------------------------------------------------------
